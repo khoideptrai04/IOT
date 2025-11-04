@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "author": "CuongVu",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 83.4, "left": -54.8, "attrs": {} },
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": -165.92, "left": -52.8, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 82.8,
+      "left": 368.6,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 159.6,
+      "left": 368.6,
+      "attrs": { "color": "yellow" }
+    },
+    { "type": "wokwi-led", "id": "led3", "top": 246, "left": 368.6, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 109.55,
+      "left": 412.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 186.35,
+      "left": 422.4,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 272.75,
+      "left": 422.4,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -230.1, "left": 273, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -55.2,
+      "left": 145.8,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas2", "top": 127.5, "left": -348.2, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 387.14,
+      "left": 86.63,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "bb1:tp.7", "green", [ "v0" ] ],
+    [ "esp:VIN", "bb1:bp.1", "red", [ "v134.4", "h27.2" ] ],
+    [ "gas2:AOUT", "esp:D34", "green", [ "h9.6", "v-268.8" ] ],
+    [ "dht1:VCC", "bb1:tp.25", "red", [ "v0" ] ],
+    [ "dht1:SDA", "esp:D27", "green", [ "v0" ] ],
+    [ "bz1:1", "esp:D13", "green", [ "v0" ] ],
+    [ "r1:1", "led1:A", "green", [ "v0" ] ],
+    [ "r2:1", "led2:A", "green", [ "v0" ] ],
+    [ "r3:1", "led3:A", "green", [ "v9.6", "h-28.8" ] ],
+    [ "r1:2", "esp:D2", "blue", [ "v0" ] ],
+    [ "r2:2", "esp:D4", "gold", [ "v0" ] ],
+    [ "r3:2", "esp:RX2", "red", [ "v-374.4", "h-432.71" ] ],
+    [ "gas2:VCC", "bb1:bp.3", "red", [ "h19.2", "v95.1", "h238.4" ] ],
+    [ "esp:GND.1", "bb1:tn.10", "black", [ "h28.31", "v86.4", "h-1.6" ] ],
+    [ "bb1:tn.23", "bb1:bn.23", "green", [ "v0" ] ],
+    [ "bz1:2", "bb1:tn.20", "green", [ "v0" ] ],
+    [ "dht1:GND", "bb1:tn.25", "black", [ "v0" ] ],
+    [ "led1:C", "bb1:tn.24", "green", [ "v0" ] ],
+    [ "gas2:GND", "bb1:tn.1", "black", [ "h134.4", "v-48.7" ] ],
+    [ "led2:C", "bb1:tn.22", "green", [ "v0" ] ],
+    [ "led3:C", "bb1:tn.21", "green", [ "v0" ] ],
+    [ "oled1:VCC", "bb1:tp.15", "red", [ "v0" ] ],
+    [ "oled1:GND", "bb1:tn.14", "black", [ "v0" ] ],
+    [ "oled1:SDA", "esp:D21", "green", [ "v0" ] ],
+    [ "oled1:SCL", "esp:D22", "yellow", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
